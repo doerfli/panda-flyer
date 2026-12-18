@@ -3,20 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panda fliegt</title>
+    <title>🎅 Panda fliegt – Weihnachts-Edition</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="game-container">
         <canvas id="gameCanvas"></canvas>
+
+        <!-- Festive fairy lights -->
+        <ul class="christmas-lights" aria-hidden="true">
+            <li></li><li></li><li></li><li></li><li></li><li></li>
+            <li></li><li></li><li></li><li></li><li></li><li></li>
+            <li></li><li></li><li></li><li></li><li></li><li></li>
+            <li></li><li></li><li></li><li></li><li></li><li></li>
+        </ul>
         
         <!-- UI Layer -->
         <div id="ui-layer">
             <div id="start-screen" class="screen">
                 <div class="glass-panel">
-                    <h1>PANDA<br>FLIEGT</h1>
-                    <p>Steuere den Panda mit den Tasten sicher aus 2000m Höhe auf den Boden.</p>
+                    <h1><span class="emoji">🎄</span> PANDA<br>FLIEGT <span class="emoji">🎅</span></h1>
+                    <p>Steuere den Weihnachtspanda sicher durch das Winterwunderland auf den verschneiten Boden!</p>
                     
                     <div class="help-section">
                         <div class="help-col">
@@ -29,21 +37,21 @@
                             </ul>
                         </div>
                         <div class="help-col">
-                            <h3>⭐️ Punkte & Items</h3>
+                            <h3>🎁 Punkte & Items</h3>
                             <ul class="item-list">
-                                <li><canvas id="icon-coin" width="20" height="20"></canvas> Münze: +10</li>
-                                <li><canvas id="icon-diamond" width="20" height="20"></canvas> Diamant: +50</li>
-                                <li><canvas id="icon-ruby" width="20" height="20"></canvas> Rubin: +500</li>
-                                <li><canvas id="icon-bird" width="20" height="20"></canvas> Vogel: -50 & Stall (5s)</li>
-                                <li><canvas id="icon-drone" width="20" height="20"></canvas> Drohne: -200 & Schock (10s)</li>
+                                <li><canvas id="icon-coin" width="20" height="20"></canvas> Christbaumkugel: +10</li>
+                                <li><canvas id="icon-diamond" width="20" height="20"></canvas> Geschenk: +50</li>
+                                <li><canvas id="icon-ruby" width="20" height="20"></canvas> Super-Geschenk: +500</li>
+                                <li><canvas id="icon-bird" width="20" height="20"></canvas> Rentier: -50 & Stall (5s)</li>
+                                <li><canvas id="icon-drone" width="20" height="20"></canvas> Eis-Drohne: -200 & Schock (10s)</li>
                             </ul>
                         </div>
                     </div>
 
-                    <button id="btn-start" class="btn">Sprung wagen</button>
+                    <button id="btn-start" class="btn">🎅 Sprung wagen</button>
 
                     <div id="start-highscore-list" style="margin-top:1.5rem;">
-                        <h3 class="hs-title">🏆 Top 10 – letzte 7 Tage</h3>
+                        <h3 class="hs-title">🎄 Top 10 – letzte 7 Tage</h3>
                         <table class="hs-table">
                             <thead>
                                 <tr><th>#</th><th>Name</th><th>Punkte</th><th>Datum</th></tr>
@@ -73,19 +81,19 @@
             
             <div id="game-over-screen" class="screen hidden">
                 <div class="glass-panel game-over-panel">
-                    <h2 id="end-title">Sichere Landung!</h2>
-                    <p id="end-desc">Der Panda hat wieder festen Boden unter den Füßen.</p>
+                    <h2 id="end-title">🎅 Frohe Landung!</h2>
+                    <p id="end-desc">Der Weihnachtspanda ist sicher im Schnee gelandet.</p>
 
                     <div id="score-entry">
                         <div class="name-input-row">
                             <input id="player-name" class="name-input" type="text" maxlength="32" placeholder="Dein Name…" />
-                            <button id="btn-save" class="btn btn-save">💾 Speichern</button>
+                            <button id="btn-save" class="btn btn-save">🎁 Speichern</button>
                         </div>
                         <p id="save-status" class="save-status"></p>
                     </div>
 
                     <div id="highscore-list">
-                        <h3 class="hs-title">🏆 Top 10</h3>
+                        <h3 class="hs-title">🎄 Top 10</h3>
                         <table class="hs-table">
                             <thead>
                                 <tr><th>#</th><th>Name</th><th>Punkte</th><th>Datum</th></tr>
@@ -96,7 +104,7 @@
                         </table>
                     </div>
 
-                    <button id="btn-restart" class="btn" style="margin-top:1.5rem;">Nochmal fliegen</button>
+                    <button id="btn-restart" class="btn" style="margin-top:1.5rem;">🎄 Nochmal fliegen</button>
                 </div>
             </div>
         </div>

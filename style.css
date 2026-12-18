@@ -1,9 +1,11 @@
 :root {
-    --primary: #4ade80;
-    --primary-hover: #22c55e;
+    --primary: #dc2626;
+    --primary-hover: #b91c1c;
+    --gold: #fbbf24;
+    --pine: #16a34a;
     --text: #ffffff;
-    --glass-bg: rgba(255, 255, 255, 0.1);
-    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-bg: rgba(15, 23, 42, 0.55);
+    --glass-border: rgba(251, 191, 36, 0.35);
 }
 
 * {
@@ -16,9 +18,69 @@
 body {
     font-family: 'Outfit', sans-serif;
     color: var(--text);
-    background-color: #0d1b2a;
+    background-color: #070d1f;
     overflow: hidden;
     touch-action: none;
+}
+
+/* ===== CHRISTMAS FAIRY LIGHTS ===== */
+.christmas-lights {
+    position: fixed;
+    top: -6px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    list-style: none;
+    pointer-events: none;
+    z-index: 30;
+    padding: 0 8px;
+}
+
+.christmas-lights li {
+    position: relative;
+    width: 11px;
+    height: 18px;
+    border-radius: 50%;
+    margin-top: 8px;
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+.christmas-lights li::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 2px;
+    width: 7px;
+    height: 6px;
+    background: #1f2937;
+    border-radius: 2px;
+}
+
+.christmas-lights li:nth-child(4n+1) {
+    background: #ef4444;
+    box-shadow: 0 2px 12px 2px rgba(239, 68, 68, 0.85);
+    animation-delay: 0s;
+}
+.christmas-lights li:nth-child(4n+2) {
+    background: #fbbf24;
+    box-shadow: 0 2px 12px 2px rgba(251, 191, 36, 0.85);
+    animation-delay: 0.5s;
+}
+.christmas-lights li:nth-child(4n+3) {
+    background: #22c55e;
+    box-shadow: 0 2px 12px 2px rgba(34, 197, 94, 0.85);
+    animation-delay: 1s;
+}
+.christmas-lights li:nth-child(4n+4) {
+    background: #38bdf8;
+    box-shadow: 0 2px 12px 2px rgba(56, 189, 248, 0.85);
+    animation-delay: 1.5s;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.45; transform: scale(0.9); }
 }
 
 #game-container {
@@ -67,10 +129,10 @@ canvas {
 
 .glass-panel {
     background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
+    border: 1.5px solid var(--glass-border);
     padding: 3rem;
     border-radius: 24px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(251, 191, 36, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     text-align: center;
     max-width: 650px;
     transform: translateY(0);
@@ -84,15 +146,20 @@ canvas {
 }
 
 h1 {
-    font-size: 4rem;
+    font-size: 3.6rem;
     font-weight: 900;
     line-height: 1.1;
     margin-bottom: 1rem;
-    background: linear-gradient(135deg, #fff, #9ca3af);
+    background: linear-gradient(135deg, #ffffff 0%, #fde047 55%, #f59e0b 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+}
+
+h1 .emoji {
+    -webkit-text-fill-color: initial;
+    background: none;
 }
 
 h2 {
@@ -122,7 +189,7 @@ p {
 .help-col h3 {
     font-size: 1.2rem;
     margin-bottom: 0.8rem;
-    color: var(--primary);
+    color: var(--gold);
     text-shadow: 0 2px 5px rgba(0,0,0,0.5);
 }
 
@@ -157,23 +224,23 @@ p {
 }
 
 .btn {
-    background: var(--primary);
-    color: #064e3b;
-    border: none;
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: #ffffff;
+    border: 2px solid rgba(251, 191, 36, 0.7);
     padding: 1rem 2.5rem;
     font-size: 1.25rem;
     font-weight: 700;
     border-radius: 99px;
     cursor: pointer;
     transition: all 0.2s ease;
-    box-shadow: 0 4px 15px rgba(74, 222, 128, 0.4);
+    box-shadow: 0 4px 18px rgba(220, 38, 38, 0.45);
     pointer-events: auto;
 }
 
 .btn:hover {
-    background: var(--primary-hover);
+    background: linear-gradient(135deg, #dc2626, #991b1b);
     transform: translateY(-2px) scale(1.05);
-    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.5);
+    box-shadow: 0 6px 24px rgba(251, 191, 36, 0.45);
 }
 
 .btn:active {
@@ -241,11 +308,11 @@ p {
 }
 
 .coin-icon {
-    width: 32px;
-    height: 32px;
-    background: radial-gradient(circle at 30% 30%, #fde047, #f59e0b, #b45309);
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle at 30% 30%, #fde047, #ef4444, #991b1b);
     border-radius: 50%;
-    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.7);
     position: relative;
     border: 2px solid #fbbf24;
     display: inline-block;
@@ -255,13 +322,13 @@ p {
 .coin-icon::before {
     content: '';
     position: absolute;
-    top: 50%;
+    top: -6px;
     left: 50%;
-    transform: translate(-50%, -50%);
-    width: 18px;
-    height: 18px;
-    border: 2px solid #d97706;
-    border-radius: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 6px;
+    background: #fbbf24;
+    border-radius: 2px 2px 0 0;
 }
 
 /* ===== GAME-OVER PANEL ===== */
@@ -297,28 +364,28 @@ p {
 
 .name-input::placeholder { color: rgba(255,255,255,0.45); }
 .name-input:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(74,222,128,0.25);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
 }
 
 .btn-save {
-    background: rgba(74,222,128,0.2);
-    border: 1px solid var(--primary);
-    color: var(--primary);
+    background: rgba(22, 163, 74, 0.25);
+    border: 1.5px solid #4ade80;
+    color: #bbf7d0;
     padding: 0.6rem 1.4rem;
     font-size: 0.95rem;
     white-space: nowrap;
 }
 .btn-save:hover {
-    background: var(--primary);
-    color: #064e3b;
+    background: #16a34a;
+    color: #ffffff;
 }
 
 .save-status {
     font-size: 0.85rem;
     margin: 0 0 0.75rem;
     min-height: 1.2em;
-    color: var(--primary);
+    color: var(--gold);
 }
 
 /* ===== HIGHSCORE TABLE ===== */
@@ -429,14 +496,14 @@ p {
 }
 
 .touch-btn.touch-btn-action {
-    background: rgba(74, 222, 128, 0.1);
-    border-color: rgba(74, 222, 128, 0.35);
+    background: rgba(220, 38, 38, 0.18);
+    border-color: rgba(251, 191, 36, 0.45);
 }
 
 .touch-btn:active,
 .touch-btn.active {
-    background: rgba(74, 222, 128, 0.3);
-    border-color: var(--primary);
+    background: rgba(220, 38, 38, 0.45);
+    border-color: var(--gold);
     transform: scale(0.92);
 }
 
