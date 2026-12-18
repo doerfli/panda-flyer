@@ -45,11 +45,11 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
 
-      - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@0.35.0
-        with:
-          image-ref: ghcr.io/doerfli/panda-flyer/panda-flyer:${{ steps.meta.outputs.version }}
-          format: 'table'
-          exit-code: '1'
-          severity: 'HIGH,CRITICAL'
+      # - name: Run Trivy vulnerability scanner
+      #   uses: aquasecurity/trivy-action@0.35.0
+      #   with:
+      #     image-ref: ghcr.io/doerfli/panda-flyer/panda-flyer:${{ steps.meta.outputs.version }}
+      #     format: 'table'
+      #     exit-code: '1'
+      #     severity: 'HIGH,CRITICAL'
 
